@@ -6,10 +6,10 @@
 
 Build 3D worlds, sculpt terrain, configure physics and gameplay logic, animate objects, design custom HUDs, and export a complete playable game as a single standalone `.html` file.
 
-[![Organization](https://img.shields.io/badge/:badgeContent)](https://arcethic.ct.ws/)
-[![Three.js]([https://shields.io](https://img.shields.io/badge/:badgeContent)](https://threejs.org)
-[![Zero Dependencies](https://img.shields.io/badge/:badgeContent)](#quick-start)
-[![License: MIT]([https://shields.io](https://img.shields.io/badge/:badgeContent)](LICENSE)
+**[ 🏛️ Organization: ArcEthic ](https://arcethic.ct.ws/)** &nbsp;•&nbsp;
+**[ 🧊 Built with Three.js r180 ](https://threejs.org)** &nbsp;•&nbsp;
+**[ ⚡ Zero Dependencies ](#quick-start)** &nbsp;•&nbsp;
+**[ 📄 License: MIT ](LICENSE)**
 
 [Quick Start](#quick-start) · [Features](#features) · [Controls & Shortcuts](#controls--shortcuts) · [Architecture](#architecture) · [Exporting Games](#exporting-standalone-games) · [About ArcEthic](#about-arcethic)
 
