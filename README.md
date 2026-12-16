@@ -11,7 +11,7 @@ Build 3D worlds, sculpt terrain, configure physics and gameplay logic, animate o
 **[ ⚡ Zero Dependencies ](#quick-start)** &nbsp;•&nbsp;
 **[ 📄 License: MIT ](LICENSE)**
 
-[Quick Start](#quick-start) · [Features](#features) · [Controls & Shortcuts](#controls--shortcuts) · [Architecture](#architecture) · [Exporting Games](#exporting-standalone-games) · [About ArcEthic](#about-arcethic)
+[Screenshots](#screenshots) · [Quick Start](#quick-start) · [Features](#features) · [Controls & Shortcuts](#controls--shortcuts) · [Architecture](#architecture) · [Exporting Games](#exporting-standalone-games) · [About ArcEthic](#about-arcethic)
 
 </div>
 
@@ -24,6 +24,17 @@ Build 3D worlds, sculpt terrain, configure physics and gameplay logic, animate o
 Whether prototyping a 3D platformer, testing rigid-body physics, or importing `.glb` / `.vrm` characters with automatic procedural animations, SK-Studio provides a complete end-to-end workflow from blank viewport to a shareable single-file web build.
 
 ---
+## Screenshots
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/32d3135b-819e-45de-bf8b-1b0140e8b0b0" alt="SK-Studio 3D Scene Editor & Viewport" width="100%" />
+</p>
+
+| | |
+| :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/25121d41-29ab-450a-a304-456b5514ea48" alt="Real-Time Particle Effects & Lighting" /> | <img src="https://github.com/user-attachments/assets/800b1c28-48dc-4034-8364-d616936364b0" alt="PBR Materials & Object Inspector" /> |
+| <img src="https://github.com/user-attachments/assets/cc16bf71-4161-44ad-848a-b91c91f81961" alt="Terrain Sculpting & Physics" /> | <img src="https://github.com/user-attachments/assets/69576ff0-2e09-4f38-bc49-9dc209affc53" alt="Play Mode & HUD Builder" /> |
+
 
 ## Quick Start
 
@@ -35,7 +46,7 @@ cd SK-Studio-Game-Engine
 
 ```
 
-1. Open the cloned (or unzipped) `SK-Studio` folder.
+1. Open the cloned `SK-Studio-Game-Engine` folder (or unzipped `SK-Studio` folder).
 2. Double-click **`index.html`** to launch the studio in your browser.
 
 > **Offline-Ready:** Three.js `r180`, loaders (`.glb`, `.gltf`, `.obj`, `.stl`, `.fbx`, `.vrm`, `.hdr`), and post-processing passes are bundled locally in `vendor/three.bundle.js`.
@@ -169,11 +180,3 @@ Clicking **Export Web Game** compiles your active scene—including geometry, ma
 Released under the [MIT License](LICENSE). See `LICENSE` for details.
 
 
-
-
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/32d3135b-819e-45de-bf8b-1b0140e8b0b0" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/25121d41-29ab-450a-a304-456b5514ea48" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/800b1c28-48dc-4034-8364-d616936364b0" />
-
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/cc16bf71-4161-44ad-848a-b91c91f81961" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/69576ff0-2e09-4f38-bc49-9dc209affc53" />
