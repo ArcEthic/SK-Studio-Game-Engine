@@ -30,7 +30,9 @@ Whether prototyping a 3D platformer, testing rigid-body physics, or importing `.
 No Node.js, `npm`, bundler, or local HTTP server is required.
 
 ```bash
-git clone https://github.com
+git clone https://github.com/ArcEthic/SK-Studio-Game-Engine.git
+cd SK-Studio-Game-Engine
+
 ```
 
 1. Open the cloned (or unzipped) `SK-Studio` folder.
