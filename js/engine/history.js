@@ -1,0 +1,10 @@
+'use strict';
+// Undo/redo state snapshots.
+/* ---- History (state snapshots: undo/redo for everything, incl. multi-object) ---- */
+function snap(){const a=[];reg.set(scene.uuid,scene);walk(scene,o=>{reg.set(o.uuid,o);const m=o.isMesh&&(Array.isArray(o.material)?o.material[0]:o.material);a.push([o.uuid,o.parent.uuid,o.name,o.visible,o.position.toArray(),o.quaternion.toArray(),o.scale.toArray(),m&&m.color?[m.color.getHex(),m.roughness,m.metalness,m.opacity]:o.isLight?[o.color.getHex(),o.intensity]:0,JSON.stringify(U(o))])});return JSON.stringify(a)}
+function restore(s){const a=JSON.parse(s),ids=new Set(a.map(r=>r[0])),del=[];transform.detach();walk(scene,o=>{if(!ids.has(o.uuid))del.push(o)});del.forEach(o=>o.parent?.remove(o));
+ for(const r of a){const o=reg.get(r[0]),p=reg.get(r[1]);if(!o||!p)continue;if(o.parent!==p)p.add(o);o.name=r[2];o.visible=r[3];o.position.fromArray(r[4]);o.quaternion.fromArray(r[5]);o.scale.fromArray(r[6]);const c=r[7];if(c){if(o.isMesh){const m=Array.isArray(o.material)?o.material[0]:o.material;m.color.setHex(c[0]);m.roughness=c[1];m.metalness=c[2];m.opacity=c[3];m.transparent=c[3]<1}else if(o.isLight){o.color.setHex(c[0]);o.intensity=c[1]}}try{o.userData=JSON.parse(r[8])}catch(e){}}
+ multi.clear();if(selected&&(selected.parent==null||!ids.has(selected.uuid)))selected=null;if(selected)multi.add(selected);else transform.detach();if(selected&&activeTool!=='select')transform.attach(selected);renderHierarchy();renderInspector();updateStats();setDirty(true)}
+function undo(){if(isPlaying||hi<1)return toast('Nothing to undo','error');last=hist[--hi];restore(last)}
+function redo(){if(isPlaying||hi>=hist.length-1)return toast('Nothing to redo','error');last=hist[++hi];restore(last)}
+function poll(){if(isPlaying||pressed)return;if(sceneId!==scene.uuid){sceneId=scene.uuid;last=snap();hist=[last];hi=0;return}const s=snap();if(s!==last){hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>150)hist.shift();hi=hist.length-1;last=s;setDirty(true)}$('undoBtn').disabled=hi<1;$('redoBtn').disabled=hi>=hist.length-1}

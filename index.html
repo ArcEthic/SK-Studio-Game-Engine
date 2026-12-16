@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SK-Studio</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/workspace.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><div class="brandmark">◈</div><div class="brandtext">SK-Studio<small>WEB GAME ENGINE</small></div></div>
+    <div class="top-sep"></div>
+    <div class="projectname" id="projectTitle">Untitled Project / Main Scene</div>
+    <div class="spacer"></div>
+    <div class="topgroup">
+      <button class="small" id="newSceneBtn" title="New scene">＋ New</button>
+      <button class="small" id="openSceneBtn" title="Open a scene JSON">Open</button>
+      <button class="small primary" id="saveSceneBtn" title="Save scene JSON (Ctrl+S)">Save ↧</button>
+    </div>
+    <div class="top-sep"></div>
+    <button class="small" id="helpBtn" title="Keyboard shortcuts">? Help</button>
+  </header>
+  <nav id="toolbar">
+    <div class="group"><span class="label">Transform</span><button class="iconbtn active" id="selectMode" title="Select (Q)">↖</button><button class="iconbtn" id="moveMode" title="Move (W)">✥</button><button class="iconbtn" id="rotateMode" title="Rotate (E)">⟳</button><button class="iconbtn" id="scaleMode" title="Scale (R)">⤢</button></div>
+    <div class="top-sep"></div>
+    <div class="group"><span class="label">Create</span><button class="small" id="addCube">▣ Cube</button><button class="small" id="addSphere">● Sphere</button><button class="small" id="addPlane">▱ Plane</button><button class="small" id="addMore">＋ More ▾</button></div>
+    <div class="top-sep"></div>
+    <div class="group"><button class="small" id="importModelBtn">⇧ Import 3D</button><button class="small" id="exportGlbBtn">Export GLB</button><button class="small" id="screenshotBtn">Screenshot</button><button class="small primary" id="playBtn" title="Play / stop (Space)">▶ Play</button><button class="small" id="exportWebBtn" title="Export a playable web game">Export Web Game</button></div>
+    <div class="spacer"></div>
+    <div class="group"><label class="label" for="bgColorInput">BG</label><input type="color" id="bgColorInput" value="#202936" title="Scene background" style="width:30px;padding:2px;height:26px"><button class="small active" id="gridBtn">▦ Grid</button><button class="small" id="axesBtn">XYZ</button><button class="small" id="wireBtn">Wireframe</button></div>
+  </nav>
+  <main id="workspace">
+    <aside id="left">
+      <div class="panel-head"><span>Scene Hierarchy</span><span id="objectCount">0 objects</span></div>
+      <div style="padding:7px 7px 0;display:flex;gap:5px"><input id="hierarchySearch" placeholder="⌕ Filter objects..." aria-label="Filter objects"/><button id="expandTreeBtn" class="small" title="Expand all">↕</button></div>
+      <div class="tree" id="hierarchy"></div>
+      <div class="tree-footer"><button id="duplicateBtn" title="Duplicate selected (Ctrl+D)">⧉ Duplicate</button><button id="deleteBtn" class="danger" title="Delete selected (Delete)">⌫ Delete</button></div>
+      <div class="panel-head"><span>Project Assets</span><button class="small" id="assetImportBtn">＋</button></div>
+      <div class="panel-body" id="assetPanel">
+        <div class="filedrop" id="assetDrop">Drop .glb, .gltf, image, or audio files here<br/><span class="muted">or click to browse</span></div>
+        <div id="assetList" style="margin-top:6px"><div class="empty-state">No imported assets yet.</div></div>
+      </div>
+    </aside>
+    <section class="center">
+      <div class="viewport-wrap" id="viewportWrap">
+        <div id="viewport"></div>
+        <div id="viewbadge"><span class="viewtag">PERSPECTIVE</span><span class="viewtag" id="viewFps">60 FPS</span><span class="viewtag" id="modeTag">EDIT MODE</span></div>
+        <div id="viewtools"><button class="iconbtn" id="focusBtn" title="Frame selected (F)">◎</button><button class="iconbtn" id="resetViewBtn" title="Reset view">⌂</button><button class="iconbtn" id="fullscreenBtn" title="Fullscreen viewport">⛶</button></div>
+        <div id="axis-hint">LMB: select · Orbit: drag · Pan: right-drag · Zoom: wheel · <span class="keycap">F</span> frame</div>
+        <div id="dropoverlay">Drop a .glb / .gltf file to import</div>
+      </div>
+      <section id="bottom">
+        <div id="bottomtabs"><button class="active" data-tab="console">Console</button><button data-tab="assets">Imported Files</button><button data-tab="shortcuts">Shortcuts</button><div class="spacer"></div><button id="clearConsoleBtn">Clear</button></div>
+        <div id="bottomcontent"><div id="consoleLines"></div></div>
+      </section>
+    </section>
+    <aside id="right">
+      <div class="panel-head"><span>Inspector</span><span id="selectedKind">—</span></div>
+      <div id="inspectorContent"><div class="empty-state">Select an object in the viewport or hierarchy to inspect its properties.</div></div>
+    </aside>
+  </main>
+  <footer id="statusbar"><span id="statusMessage">Ready. Create an object or import a model to begin.</span><div class="statusright"><span id="sceneStats">0 meshes · 0 lights</span><span id="renderResolution">—</span><span>Three.js r180</span></div></footer>
+</div>
+<input type="file" id="sceneFileInput" accept=".json,.scene" hidden />
+<input type="file" id="modelFileInput" accept=".glb,.gltf,.obj,.stl,.fbx,.3ds,.ply,.dae,.mtl,.zip" multiple hidden />
+<input type="file" id="assetFileInput" accept=".glb,.gltf,.png,.jpg,.jpeg,.webp,.hdr,.mp3,.wav,.ogg,.json" multiple hidden />
+<div id="modalback" class="modalback"><div class="modal"><h2 id="modalTitle">Confirm</h2><p id="modalMessage"></p><div class="modal-actions"><button id="modalCancel">Cancel</button><button id="modalOK" class="primary">Continue</button></div></div></div>
+<div id="toastwrap" class="toastwrap"></div>
+<script src="vendor/three.bundle.js"></script>
+<script src="js/data/library.js"></script>
+<script src="js/data/presets.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/scene-setup.js"></script>
+<script src="js/core/hierarchy.js"></script>
+<script src="js/core/objects.js"></script>
+<script src="js/core/inspector.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/assets-io.js"></script>
+<script src="js/core/export-game.js"></script>
+<script src="js/core/play.js"></script>
+<script src="js/engine/extension-layer.js"></script>
+<script src="js/engine/history.js"></script>
+<script src="js/engine/selection.js"></script>
+<script src="js/engine/assets.js"></script>
+<script src="js/engine/library.js"></script>
+<script src="js/engine/physics-play.js"></script>
+<script src="js/engine/inspector-extras.js"></script>
+<script src="js/engine/projects.js"></script>
+<script src="js/engine/studio-dialog.js"></script>
+<script src="js/engine/wiring.js"></script>
+<script src="js/render/fx.js"></script>
+<script src="js/systems/particles.js"></script>
+<script src="js/systems/scene-env.js"></script>
+<script src="js/systems/materials.js"></script>
+<script src="js/systems/terrain-motion.js"></script>
+<script src="js/systems/templates.js"></script>
+<script src="js/systems/gameplay-logic.js"></script>
+<script src="js/systems/sculpt-audio-ao.js"></script>
+<script src="js/systems/terrain-collision.js"></script>
+<script src="js/systems/history-panel.js"></script>
+<script src="js/systems/timeline.js"></script>
+<script src="js/systems/ui-builder.js"></script>
+<script src="js/systems/commands.js"></script>
+<script src="js/ui/layout.js"></script>
+</body>
+</html>

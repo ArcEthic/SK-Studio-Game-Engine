@@ -1,0 +1,3 @@
+'use strict';
+// Command-palette entries for templates, HDRI and behaviours.
+window.SK_CMDS=window.SK_CMDS.concat(Object.keys(SK_TEMPLATES).map(n=>['Template: '+n,SK_TEMPLATES[n],'Template']),[['Environment: Load HDRI (.hdr) as sky',loadHDRI,'Scene'],['Behavior: Moving platform (left-right)',setMover({kind:'slide',axis:'x',amp:3,speed:1.2}),'Behavior'],['Behavior: Moving platform (forward-back)',setMover({kind:'slide',axis:'z',amp:3,speed:1.2}),'Behavior'],['Behavior: Elevator (up-down)',setMover({kind:'slide',axis:'y',amp:2.5,speed:1}),'Behavior'],['Behavior: Spinner',setMover({kind:'spin',speed:1.5}),'Behavior'],['Behavior: Float and spin (pickup)',setMover({kind:'bob',amp:.25,speed:3}),'Behavior'],['Behavior: Remove motion',setMover(null),'Behavior']]);
